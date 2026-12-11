@@ -9,7 +9,10 @@
     "dev": "nodemon src/server.js",
     "db:migrate": "prisma migrate deploy",
     "db:generate": "prisma generate",
-    "seed:movies": "node prisma/seed.js"
+    "seed:movies": "node prisma/seed.js",
+    "docker:build": "docker build -t movie-api:latest .",
+    "docker:run": "docker run --name movie-api-local --env-file .env -p 5001:5001 movie-api:latest",
+    "docker:stop": "docker stop movie-api-local && docker rm movie-api-local"
   },
   "keywords": [],
   "author": "",
